@@ -329,6 +329,9 @@ app.get("/check-session", (req, res) => {
   res.send(req.session);
 });
 
+app.get("/chat", isFarmerLoggedIn, (req, res) => {
+  res.render("chatpage.ejs");
+});
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
